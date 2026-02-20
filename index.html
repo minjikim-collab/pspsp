@@ -1,0 +1,19 @@
+import csv
+import math
+import random
+
+file = open("movement.csv", "w", newline="")
+writer = csv.writer(file)
+
+writer.writerow(["t", "x", "y"])
+
+for t in range(300):
+
+    r = abs(math.sin(t * 0.05))
+
+    x = math.cos(t*0.1) * r * 0.4 + 0.5
+    y = math.sin(t*0.1) * r * 0.4 + 0.5
+
+    writer.writerow([t, x, y])
+
+file.close()
